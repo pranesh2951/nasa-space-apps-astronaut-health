@@ -1,0 +1,13 @@
+﻿.env
+.env.*
+!.env.example
+*token*.txt
+*secret*
+*.pem
+*.key
+*.joblib
+*.whl
+*.pyc
+__pycache__/
+.venv/
+node_modules/
