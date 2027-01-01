@@ -103,7 +103,9 @@ START_TIME = time.monotonic()
 # ---------------------------------------------------------------------------
 
 app = Flask(__name__)
-CORS(app, resources={r"/*": {"origins": "*"}})
+_DEFAULT_CORS = "http://localhost:8501,http://127.0.0.1:8501,http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000"
+_ALLOWED_ORIGINS = [o.strip() for o in os.environ.get("ASTRO_CORS_ORIGINS", _DEFAULT_CORS).split(",") if o.strip()]
+CORS(app, resources={r"/*": {"origins": _ALLOWED_ORIGINS}})
 
 state_lock = threading.Lock()
 engine_bundle: dict[str, Any] | None = None
